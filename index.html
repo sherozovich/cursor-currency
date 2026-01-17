@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Real-time currency converter with 20+ currencies. Convert between USD, EUR, TRY, CNY and more instantly.">
+    <meta name="keywords" content="currency converter, exchange rate, USD, EUR, TRY, CNY, money converter">
+    <meta name="author" content="Currency Converter">
+    <meta name="theme-color" content="#007aff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Currency Converter">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Currency Converter - 20+ Currencies">
+    <meta property="og:description" content="Real-time currency converter with 20+ currencies. Convert between USD, EUR, TRY, CNY and more instantly.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Currency Converter - 20+ Currencies">
+    <meta name="twitter:description" content="Real-time currency converter with 20+ currencies.">
+    
+    <title>Currency Converter - Real-time Exchange Rates | 20+ Currencies</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>💱 Currency Converter</h1>
+            <p class="subtitle">20+ Currency Rate Converter</p>
+            
+            <div class="converter-box">
+                <div class="currency-selectors">
+                    <div class="select-group">
+                        <label for="from-currency">From Currency</label>
+                        <select id="from-currency" class="currency-select">
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="TRY" selected>🇹🇷 TRY - Turkish Lira</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+                            <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+                            <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+                            <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+                            <option value="PLN">🇵🇱 PLN - Polish Zloty</option>
+                            <option value="HUF">🇭🇺 HUF - Hungarian Forint</option>
+                            <option value="CZK">🇨🇿 CZK - Czech Koruna</option>
+                            <option value="RON">🇷🇴 RON - Romanian Leu</option>
+                            <option value="BGN">🇧🇬 BGN - Bulgarian Lev</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                            <option value="UZS">🇺🇿 UZS - Uzbekistani Som</option>
+                        </select>
+                    </div>
+
+                    <div class="swap-button-container">
+                        <button id="swap-currencies" class="swap-btn" title="Swap Currencies">
+                            ⇄
+                        </button>
+                    </div>
+
+                    <div class="select-group">
+                        <label for="to-currency">To Currency</label>
+                        <select id="to-currency" class="currency-select">
+                            <option value="USD" selected>🇺🇸 USD - US Dollar</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="TRY">🇹🇷 TRY - Turkish Lira</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="NZD">🇳🇿 NZD - New Zealand Dollar</option>
+                            <option value="SEK">🇸🇪 SEK - Swedish Krona</option>
+                            <option value="NOK">🇳🇴 NOK - Norwegian Krone</option>
+                            <option value="DKK">🇩🇰 DKK - Danish Krone</option>
+                            <option value="PLN">🇵🇱 PLN - Polish Zloty</option>
+                            <option value="HUF">🇭🇺 HUF - Hungarian Forint</option>
+                            <option value="CZK">🇨🇿 CZK - Czech Koruna</option>
+                            <option value="RON">🇷🇴 RON - Romanian Leu</option>
+                            <option value="BGN">🇧🇬 BGN - Bulgarian Lev</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                            <option value="UZS">🇺🇿 UZS - Uzbekistani Som</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input 
+                        type="text" 
+                        id="amount" 
+                        placeholder="Enter amount to convert"
+                        inputmode="decimal"
+                    >
+                </div>
+
+                <div id="result" class="result hidden">
+                    <div class="result-label">Result:</div>
+                    <div id="result-value" class="result-value"></div>
+                    <div id="exchange-rate" class="exchange-rate"></div>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Fetching current rates...</p>
+                </div>
+
+                <div id="error" class="error hidden"></div>
+            </div>
+
+            <div class="info">
+                <p>💡 Rates are updated in real-time</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA and caching
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('SW registered:', registration))
+                    .catch(error => console.log('SW registration failed:', error));
+            });
+        }
+    </script>
+</body>
+</html>
